@@ -1,0 +1,13 @@
+{
+  "sha256": {
+    "PROTOCOL.md": "1a7e95f170701b21e059d06cc6c464795786f3283a3901e822a51f79662fa4d5",
+    "PAPER_SOURCE.json": "5a49ed7cf574b0049326bdbf43ba17efaaa314ff6ea746488d29569ec67e42c6",
+    "study/generate.py": "b7dd53ed3987dadc625dd74cb692d8b9cd29ebb587c838e6547c93ce0f534b4e",
+    "study/inputs.json": "3afd6d54a025ca5df8cf0622da59659695a951376b762e8c76d7a27daf5a511a",
+    "study/run.py": "cd7026db94b1100ddbf592c066a83524afbae6085ccea321874a12958dfa8c06",
+    "study/check.py": "2461113c7ee06bf61a774031930a5f34d1e84146872d83028c062e3463703c5d",
+    "results/records.json": "6c21ecabb18baf0e6aa738b17cecbcf23c13b31ffe975c5e3eb609834eba4082",
+    "results/summary.json": "496d6979fb440f4d1eb59390b84524076df122b5c2a7ecf4e6c62a6a5de33624",
+    "results/first-sha256.txt": "8161b6de740530624e0b2d4514053855d05cba6313315a1a2a9f29cfff19a50c"
+  }
+}

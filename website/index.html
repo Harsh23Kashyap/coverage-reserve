@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="A sensor placement desk for comparing normal coverage with single-sensor outages. 48 authored layouts, independently checked results."
+    />
+    <title>Coverage Reserve — a sensor placement desk</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#desk">Skip to planning desk</a>
+    <header>
+      <a class="brand" href="#">Coverage Reserve</a>
+      <nav aria-label="Main">
+        <a href="#desk">Plan a route</a><a href="#study">Study</a
+        ><button id="theme" type="button">Dark view</button>
+      </nav>
+    </header>
+    <main id="ui-content">
+      <section class="intro">
+        <div>
+          <p class="eyebrow">Sensor coverage, with a reserve</p>
+          <h1>One more sensor.<br />Which failure are you planning for?</h1>
+          <p class="lede">
+            A placement that works best today can leave a larger gap when a
+            sensor goes offline. Compare both choices on the same field.
+          </p>
+          <a class="action" href="#desk">Open the planning desk</a>
+        </div>
+        <aside aria-label="Study result">
+          <span class="big">25<span>/48</span></span>
+          <p>layouts needed a smaller radius under the worst single outage.</p>
+          <p class="quiet">
+            23 tied. Normal-operation coverage worsened in 24. The outage
+            objective is optimized directly; this is a finite planning
+            comparison.
+          </p>
+        </aside>
+      </section>
+      <section id="desk" tabindex="-1" aria-labelledby="desk-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Planning desk</p>
+            <h2 id="desk-title">Keep a route through the field.</h2>
+          </div>
+          <button id="export" disabled>Download this plan</button>
+        </div>
+        <div id="status" role="status">Loading recorded layouts…</div>
+        <button id="retry" hidden>Retry evidence</button>
+        <div class="controls">
+          <label>Field layout<select id="layout" disabled></select></label>
+          <fieldset>
+            <legend>Addition strategy</legend>
+            <button id="nominal" disabled>Normal operation</button
+            ><button id="robust" disabled>Worst outage</button
+            ><button id="fixed" disabled>Fixed location</button
+            ><button id="none" disabled>No addition</button>
+          </fieldset>
+        </div>
+        <div id="workspace" hidden>
+          <div class="planner">
+            <div class="map-panel">
+              <div class="map-head">
+                <h3>Unit-square field</h3>
+                <span id="map-caption"></span>
+              </div>
+              <svg
+                id="map"
+                viewBox="-0.08 -0.08 1.16 1.16"
+                role="img"
+                aria-label="Sensor field and a left-to-right covered route"
+              ></svg>
+              <p class="legend">
+                <span class="dot"></span> Existing sensor
+                <span class="dot added"></span> Addition
+                <span class="route-key"></span> Covered route
+              </p>
+              <p id="route-text" class="quiet"></p>
+            </div>
+            <div class="readout">
+              <p class="eyebrow">Minimum sensing radius</p>
+              <output id="radius" class="radius"></output>
+              <p id="radius-note"></p>
+              <label>Sensor outage<select id="outage"></select></label
+              ><button id="worst">Inspect worst outage</button>
+              <h3>Worst-outage radius</h3>
+              <div id="comparison"></div>
+              <p class="quiet">
+                Distances are fractions of the field width. Disks show the
+                radius required by the route, not a radio transmission range.
+              </p>
+            </div>
+          </div>
+          <section class="alternatives" aria-labelledby="alternatives-title">
+            <h3 id="alternatives-title">
+              Try any of the 16 candidate locations
+            </h3>
+            <p>
+              Each button shows its worst-outage radius. Lower is better. The
+              field and route update when you choose one.
+            </p>
+            <div id="candidates"></div>
+          </section>
+        </div>
+      </section>
+      <section id="study">
+        <h2>What the study establishes</h2>
+        <p class="measure">
+          Outage-oriented placement improved the selected outage objective in 25
+          of 48 authored layouts. Its average radius reduction was 0.0157 of the
+          field width. That resilience sometimes costs normal-operation
+          coverage.
+        </p>
+        <details>
+          <summary>Paper, extension and limits</summary>
+          <p>
+            This desk follows the support-coverage question in
+            <a
+              href="https://www.cs.ucla.edu/~miodrag/papers/Meguerdichian_Infocom_01.pdf"
+              >Coverage Problems in Wireless Ad-hoc Sensor Networks</a
+            >, by Meguerdichian, Koushanfar, Potkonjak and Srivastava (INFOCOM
+            2001). The paper already proposes additional sensor deployment.
+            Here, the extension compares normal and single-outage placement over
+            the same 16 candidates.
+          </p>
+          <p>
+            The model uses identical Euclidean sensing disks, a unit-square
+            field, and entry and exit anywhere on opposite boundaries. A
+            complete graph gives the exact disk-connectivity radius for this
+            specialization. This does not reproduce the paper’s Voronoi breach
+            algorithm, published experiments, or arbitrary-terminal
+            implementation.
+          </p>
+          <p>
+            The worst-outage objective includes failure of the added sensor.
+            Optimizing that objective cannot lose to another candidate on the
+            same layouts. There is no held-out deployment, field test, obstacle
+            model, energy model or safety certification.
+          </p>
+        </details>
+        <details>
+          <summary>Inputs, verification and reproducibility</summary>
+          <p>
+            48 deterministic authored fields: 6, 10 or 14 sensors; uniform or
+            two-cluster layouts; eight seeds per setting. An independent
+            union-find threshold solver checked 9,744 values against minimax
+            Dijkstra. A fresh run reproduced both result files byte for byte.
+            The protocol and inputs were committed before scoring.
+          </p>
+          <p>
+            <a href="https://github.com/Harsh23Kashyap/coverage-reserve"
+              >Repository, protocol and saved results</a
+            >. Browser plans recompute the route and compare its radius with the
+            recorded value before enabling export. Layout files are checked
+            against the index hashes.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      <p>Harsh Kashyap · Independent study of a bounded sensor model</p>
+      <a href="https://github.com/Harsh23Kashyap/coverage-reserve"
+        >Code and evidence</a
+      >
+    </footer>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
