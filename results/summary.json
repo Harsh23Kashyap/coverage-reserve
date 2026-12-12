@@ -1,0 +1,10 @@
+{
+  "cases": 48,
+  "wins": 25,
+  "ties": 23,
+  "losses": 0,
+  "mean_radius_change": -0.015710776502262217,
+  "largest_reduction": 0.10495633388519676,
+  "normal_operation_regressions": 24,
+  "interpretation": "Finite objective optimization; no held-out or field-performance claim."
+}
