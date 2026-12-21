@@ -7,6 +7,10 @@
       name="description"
       content="A sensor placement desk for comparing normal coverage with single-sensor outages. 48 authored layouts, independently checked results."
     />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23245c50%27/%3E%3Cpath d=%27M6 23 15 8l11 15%27 fill=%27none%27 stroke=%27%23f2f5f4%27 stroke-width=%273%27/%3E%3C/svg%3E"
+    />
     <title>Coverage Reserve — a sensor placement desk</title>
     <link rel="stylesheet" href="style.css" />
   </head>
@@ -79,6 +83,30 @@
                 <span class="route-key"></span> Covered route
               </p>
               <p id="route-text" class="quiet"></p>
+              <details>
+                <summary>Read sensor positions and outage state</summary>
+                <div
+                  class="sensor-table"
+                  tabindex="0"
+                  role="region"
+                  aria-label="Sensor coordinate table"
+                >
+                  <table>
+                    <caption>
+                      Unit-square coordinates, rounded to four decimals
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Sensor</th>
+                        <th scope="col">X</th>
+                        <th scope="col">Y</th>
+                        <th scope="col">State</th>
+                      </tr>
+                    </thead>
+                    <tbody id="sensor-rows"></tbody>
+                  </table>
+                </div>
+              </details>
             </div>
             <div class="readout">
               <p class="eyebrow">Minimum sensing radius</p>

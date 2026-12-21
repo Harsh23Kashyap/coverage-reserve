@@ -255,7 +255,7 @@ legend {
 }
 #map text {
   font-family: "Trebuchet MS", sans-serif;
-  font-size: 0.025px;
+
   fill: var(--text);
   paint-order: stroke;
   stroke: var(--paper);
@@ -504,4 +504,39 @@ footer {
     animation: none !important;
     opacity: 1 !important;
   }
+}
+
+#map .label-guide {
+  stroke: var(--muted);
+  stroke-width: 0.002;
+  opacity: 0.65;
+}
+body.dark #map .failed {
+  stroke: #f3ada9;
+}
+button,
+select {
+  border-color: var(--muted);
+}
+.sensor-table {
+  overflow-x: auto;
+}
+.sensor-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.sensor-table th,
+.sensor-table td {
+  padding: 9px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+.sensor-table caption {
+  text-align: left;
+  margin-bottom: 10px;
+}
+summary {
+  min-height: 44px;
 }
