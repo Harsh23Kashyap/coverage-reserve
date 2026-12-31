@@ -282,7 +282,8 @@ async function load() {
   const serial = ++request;
   setReady(false);
   record = undefined;
-  $("retry").hidden = true;
+  if ($("retry").getAttribute("aria-disabled") !== "true")
+    $("retry").hidden = true;
   $("status").textContent = "Checking recorded evidence…";
   try {
     const entry = index.cases[Number($("layout").value)];
@@ -300,7 +301,21 @@ async function load() {
   }
 }
 $("layout").onchange = load;
-$("retry").onclick = () => (index ? load() : start());
+$("retry").onclick = async () => {
+  const retry = $("retry");
+  if (retry.getAttribute("aria-disabled") === "true") return;
+  retry.setAttribute("aria-disabled", "true");
+  try {
+    if (index) await load();
+    else await start();
+    if (record) {
+      if (document.activeElement === retry) $("layout").focus({ preventScroll: true });
+      retry.hidden = true;
+    }
+  } finally {
+    retry.removeAttribute("aria-disabled");
+  }
+};
 $("nominal").onclick = () => record && pick(record.nominal_choice);
 $("robust").onclick = () => record && pick(record.robust_choice);
 $("fixed").onclick = () => pick(0);
